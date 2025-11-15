@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cozy Paws Collective</title>
+
+<style>
+/* BASIC PAGE STYLE */
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; text-align: center; }
+.page { display: none; padding: 20px; }
+.show { display: block; }
+.btn { padding: 10px 18px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin: 6px; background: rgba(179,255,0,0.9); border: none; }
+
+/* PAGE 1 */
+body.page1 { background-color: rgb(255, 166, 0); }
+.move-title { color: rgba(179, 255, 0, 0.9); font-size: 36px; font-weight: bold; animation: slide 3s infinite alternate; }
+@keyframes slide { from { transform: translateX(-10px);} to { transform: translateX(10px);} }
+.logo1 { width: 120px; height: 120px; border-radius: 50%; border: 3px solid rgba(179,255,0,0.8); margin: 18px auto; display:block; }
+.box1 { background: white; width: 75%; margin: 18px auto; padding: 14px; border-radius: 10px; font-size: 18px; }
+
+/* GENERAL BOX */
+.box2 { background: white; width: 75%; margin: 16px auto; padding: 12px; border-radius: 10px; font-size: 17px; }
+
+/* ANIMATIONS */
+@keyframes glow { from { text-shadow: 0 0 4px orange; } to { text-shadow: 0 0 18px red; } }
+@keyframes bounce { 0% { transform: translateY(0); } 30% { transform: translateY(-20px); } 50% { transform: translateY(0); } 70% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+@keyframes updown { 0% { transform: translateY(0); opacity: 0.8; } 50% { transform: translateY(16px); opacity: 1; } 100% { transform: translateY(0); opacity: 0.8; } }
+@keyframes pop { 0% { transform: scale(0.97);} 50% { transform: scale(1.03);} 100% { transform: scale(0.97);} }
+
+.glow { animation: glow 2s infinite alternate; }
+.bounce { animation: bounce 1.6s infinite; }
+.updown { animation: updown 2s infinite ease-in-out; }
+.pop { animation: pop 3s infinite ease-in-out }
+
+/* PAGE 3 RESIDENTS */
+.resident { background: white; width: 75%; margin: 12px auto; padding: 12px; border-radius:12px; box-shadow: 0 6px 14px rgba(0,0,0,0.08); }
+.resident img { width: 320px; height: 220px; object-fit: cover; margin: 8px auto; border-radius:6px; display:block; }
+.res-anim { animation: pop 3s infinite; }
+
+/* HOW TO HELP – SQUARE GRID */
+.help-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 90%;
+    margin: auto;
+}
+.help-square {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    text-align: center;
+}
+.img-space {
+    width: 60px;
+    height: 60px;
+    background: #eaeaea;
+    border-radius: 10px;
+    margin: auto;
+    margin-bottom: 8px;
+}
+
+/* ABOUT US */
+.team-container { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+.team-member {
+    width: 220px;
+    background: white;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    text-align: center;
+}
+.team-member img {
+    width: 150px;
+    height: 120px;
+    object-fit: cover;
+    margin-bottom: 8px;
+    border-radius: 10px;
+}
+
+/* SIMPLE FOOTER */
+.footer {
+    background: #ffffff;
+    margin-top: 15px;
+    padding: 12px;
+    border-top: 2px solid #ddd;
+}
+.footer p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+</style>
+</head>
+<body class="page1">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page show">
+    <h1 class="move-title">Cozy Paws Collective</h1>
+    <img src="image.png" class="logo1">
+
+    <div class="box1">
+        <p><strong>Cozy Paws Collective</strong> started in <strong>2020</strong>. It is a cozy and safe place for animals.</p>
+        <p><strong>Address:</strong> Kathmandu</p>
+        <p><strong>Contact:</strong> 98</p>
+    </div>
+
+    <button class="btn" onclick="showPage(2)">Next Page</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <h1 class="pop" style="font-family: Georgia; color:darkgreen;">About Cozy Paws Collective</h1>
+
+    <div class="box2">
+        <h2 class="bounce">OUR MISSION</h2>
+        <p>To rescue and protect animals.</p>
+    </div>
+
+    <div class="box2">
+        <h2 class="glow">OUR VISION</h2>
+        <p>To create a safe and caring community.</p>
+    </div>
+
+    <div class="box2">
+        <h2 class="updown">OUR OBJECTIVES</h2>
+        <p>Give food, shelter, care and love.</p>
+    </div>
+
+    <button class="btn" onclick="showPage(1)">Back</button>
+    <button class="btn" onclick="showPage(3)">Next</button>
+
+    <div class="footer">
+        <p>🙏 <strong>Thank you for visiting us!</strong></p>
+        <p>❤️ Please visit again.</p>
+        <p>🏠 Address: Kathmandu</p>
+        <p>☎️ Contact: 98</p>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <h1 style="font-family:Georgia;">Meet Our Residents</h1>
+
+    <div class="resident">
+        <h2 id="slideText" class="res-anim">Buddy – Friendly Dog</h2>
+        <img id="slideImage" src="dog1.png">
+    </div>
+
+    <button class="btn" onclick="prevSlide()">Previous</button>
+    <button class="btn" onclick="nextSlide()">Next</button><br><br>
+
+    <button class="btn" onclick="showPage(2)">Back</button>
+    <button class="btn" onclick="showPage(4)">Next</button>
+
+    <div class="footer">
+        <p>🙏 <strong>Thank you for visiting us!</strong></p>
+        <p>❤️ Please visit again.</p>
+        <p>🏠 Address: Kathmandu</p>
+        <p>☎️ Contact: 98</p>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+    <h1 class="pop" style="font-family:Georgia;">HOW TO HELP</h1>
+
+    <div class="help-grid">
+        <div class="help-square">
+            <div class="img-space">
+                <img src="donation.png" alt="Donate" style="width: 60px; height: 60px;">
+            </div>
+            <p><b>Donate</b><br>Help buy food and medicine.</p>
+        </div>
+
+        <div class="help-square">
+            <div class="img-space">
+                <img src="adoption.png" alt="Adopt" style="width: 60px; height: 60px;">
+            </div>
+            <p><b>Adopt</b><br>Give an animal a new home.</p>
+        </div>
+
+        <div class="help-square">
+            <div class="img-space">
+                <img src="volunteer.png" alt="Volunteer" style="width: 60px; height: 60px;">
+            </div>
+            <p><b>Volunteer</b><br>Spend time helping animals.</p>
+        </div>
+
+        <div class="help-square">
+            <div class="img-space">
+                <img src="sponser.png" alt="Sponsor" style="width: 60px; height: 60px;">
+            </div>
+            <p><b>Sponsor</b><br>Support one animal monthly.</p>
+        </div>
+
+        <div class="help-square">
+            <div class="img-space">
+                <img src="share.png" alt="Share" style="width: 60px; height: 60px;">
+            </div>
+            <p><b>Share</b><br>Tell friends about us.</p>
+        </div>
+
+        <div class="help-square">
+            <div class="img-space">
+                <img src="other.png" alt="Other" style="width: 60px; height: 60px;">
+            </div>
+            <p><b>Other</b><br>Help events or bring items.</p>
+        </div>
+    </div>
+
+    <button class="btn" onclick="showPage(3)">Back</button>
+    <button class="btn" onclick="showPage(5)">Next</button>
+
+    <div class="footer">
+        <p>🙏 <strong>Thank you for visiting us!</strong></p>
+        <p>❤️ Please visit again.</p>
+        <p>🏠 Address: Kathmandu</p>
+        <p>☎️ Contact: 98</p>
+    </div>
+</div>
+
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+    <h1 style="font-family:Georgia;">About Us</h1>
+
+    <div class="team-container">
+        <div class="team-member bounce">
+            <img src="aradhana.jpg">
+            <p><b>Aradhana – Manager</b></p>
+            <p>Introduction: ____________________</p>
+            <p>📸 Insta: ____________________</p>
+            <p>☎️ Contact: __________________</p>
+        </div>
+
+        <div class="team-member glow">
+            <img src="aarya.jpg">
+            <p><b>Aarya – Founder</b></p>
+            <p>Introduction: ____________________</p>
+            <p>📸 Insta: ____________________</p>
+            <p>☎️ Contact: __________________</p>
+        </div>
+
+        <div class="team-member updown">
+            <img src="bipasna.jpg">
+            <p><b>Bipasna – Secretary</b></p>
+            <p>Introduction: ____________________</p>
+            <p>📸 Insta: ____________________</p>
+            <p>☎️ Contact: __________________</p>
+        </div>
+    </div>
+
+    <button class="btn" onclick="showPage(4)">Back</button>
+
+    <div class="footer">
+        <p>🙏 <strong>Thank you for visiting us!</strong></p>
+        <p>❤️ Please visit again.</p>
+        <p>🏠 Address: Kathmandu</p>
+        <p>☎️ Contact: 98</p>
+    </div>
+</div>
+
+<script>
+// JavaScript to show pages and handle image sliding
+function showPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('show'));
+    document.getElementById('page' + num).classList.add('show');
+}
+
+let currentSlide = 0;
+const slides = [
+    { img: "dog1.png", text: "Buddy – Friendly Dog" },
+    { img: "cat1.png", text: "Milo – Playful Cat" },
+    { img: "bunny.png", text: "Leo – Sweet Rabbit" }
+];
+
+function showSlide(i) {
+    document.getElementById("slideImage").src = slides[i].img;
+    document.getElementById("slideText").innerText = slides[i].text;
+}
+
+function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; showSlide(currentSlide); }
+function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; showSlide(currentSlide); }
+
+showSlide(currentSlide);
+</script>
+
+</body>
+</html>
+
+
+
+
+        
+
+
+
+
+
+
+
+
